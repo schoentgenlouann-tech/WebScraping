@@ -73,3 +73,102 @@ No credential values are recorded in this report.
 - The live database migration remains unverified and must be applied in the Supabase project; repository changes alone do not update hosted policies.
 
 No secrets were read, recorded, or included in this follow-up.
+
+## Repeated audit — 2026-12-13
+
+- **Baseline reviewed:** `main` at `19fc6f6e99e68708d45390c54bd03de1950d359a`, plus the unsaved audit-documentation changes
+- **Scope:** Tracked project files and Git status for `books-to-supabase`
+- **Project code:** Unit tests and syntax checks were run; no secrets or live credentials were printed or inspected
+
+### Required publication checks repeated
+
+| Check | Status | Evidence |
+|---|---|---|
+| Git status and tracked files | Pass | Only the project source, documentation, SQL, and tests are tracked. `.env` and `.venv` are ignored and remain untracked. |
+| Secrets and sensitive data | Pass in repository | The tracked `.env.example` contains placeholders only. No credential values are included in audit evidence. |
+| Missing or unsuitable ignore rules | Pass | `.env`, `.venv`, Python caches, pytest cache, bytecode, and Streamlit secrets are ignored. |
+| Dependencies and setup instructions | Pass | `requirements.txt` declares dependencies; `README.md` and `SETUP_GUIDE.md` provide setup and run instructions. |
+| README coverage | Pass | Purpose, collection, persistence, interaction, setup, learning, limitations, and external assistance are documented. |
+| Unit and syntax validation | Pass | All 7 unit tests pass; application and scraper syntax compile successfully. |
+| Live Supabase migration | Not verifiable here | Repository SQL is complete, but applying it requires authorized access to the hosted project. |
+| Live write credentials | Not verifiable here | The recorded write attempt failed with HTTP 401 and remains disclosed in the open-work section of this file. |
+
+### Finding classification
+
+**Confirmed issues**
+
+- The live database migration had not been applied.
+- The live write credential had not been accepted in the recorded validation attempt.
+- The project originally allowed broader anonymous database writes; repository SQL and application key separation have addressed this issue.
+
+**Resolved repository issues**
+
+- Anonymous database writes were removed from the SQL policy.
+- Read and write Supabase clients were separated.
+- Local environment and virtual-environment files were excluded with `.gitignore`.
+- SQL is kept separate from setup instructions.
+- Configuration examples use placeholders.
+- Unit-test coverage was added for key separation and scraper behavior.
+
+**Possible concern**
+
+- A live Supabase project could differ from repository configuration. The repository cannot verify hosted RLS policies or credential validity without authorized access.
+
+**Not verified**
+
+- Secret validity or contents of the local `.env`
+- Live Supabase RLS state
+- Successful hosted write and dashboard display
+- Dependency advisory remediation in an environment with every patched package available
+
+This repeat audit does not prove that the live service is safe or functioning. It confirms only the repository and local validation evidence described above.
+
+## Remediation record
+
+### Repository changes made
+
+- Updated [`schema.sql`](./schema.sql) to revoke anonymous table privileges and grant anonymous users read access only.
+- Split Supabase clients in [`scraper.py`](./scraper.py) and [`app.py`](./app.py): reads use `SUPABASE_KEY`; scraper and dashboard writes require a separate `SUPABASE_WRITE_KEY`.
+- Added placeholder configuration for both keys in [`.env.example`](./.env.example). No actual credentials are included.
+- Added `.streamlit/secrets.toml` to [`.gitignore`](./.gitignore).
+- Updated [`README.md`](./README.md) with key requirements, migration instructions, and server-side handling warnings.
+- Added tests confirming that writes require the separate server-side key.
+
+### Validation performed
+
+- All 7 unit tests pass.
+- Python syntax checks pass for the application and scraper.
+- `pip check` reports no broken requirements.
+- The live anonymous read connection succeeds.
+- Tracked configuration examples contain placeholders rather than actual credentials.
+- No high-confidence secret or private-key pattern was found in the tracked text files reviewed.
+
+### Remediation that could not be completed in this repository
+
+The live hosted database is not changed by a Git commit or repository SQL file.
+
+1. Replace `SUPABASE_WRITE_KEY` in the ignored local `.env` with a valid server-side key for the same Supabase project.
+2. Apply [`schema.sql`](./schema.sql) in the Supabase SQL Editor.
+3. Confirm the live table and row-level-security policies.
+4. Restart Streamlit and rerun `python scraper.py --check-connection`.
+5. Test **Scrape and save** and confirm the record appears in `public.books` and in the dashboard.
+
+Do not share or commit credentials while completing these steps.
+
+## Disclosure of open work
+
+### Live Supabase writes
+
+The most recent recorded one-book scrape/save attempt failed with HTTP 401 (`Invalid API key`). The configured `SUPABASE_WRITE_KEY` was not accepted. A successful live write has not been demonstrated.
+
+### Live database migration
+
+The updated SQL migration is present in this repository but has not been confirmed in the hosted Supabase project. The live table and policies remain unverified.
+
+### End-to-end verification
+
+The unit tests demonstrate key separation and scraper behavior, but they do not establish that the hosted write path works.
+
+### Dependency advisories
+
+A follow-up advisory scan on 2026-11-26 reported known vulnerability records in the installed environment. The configured package index did not provide every fixed release reported by the scanner, so dependency remediation requires a follow-up upgrade in an environment with access to those releases.

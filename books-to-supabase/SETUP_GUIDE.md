@@ -125,4 +125,4 @@ The last two checks verify the live write and dashboard paths; passing unit test
 
 ## Known outstanding setup items
 
-The latest recorded one-book scrape/save attempt failed with HTTP 401 (`Invalid API key`), so the configured `SUPABASE_WRITE_KEY` was not accepted and successful writes have not yet been verified. The updated database schema was also recorded as not yet applied to the hosted project. Complete steps 3–6 with the correct project and keys, apply the schema, and then repeat the write and dashboard checks in step 10. See [`DISCLOSURE_OF_OPEN_WORK.md`](./DISCLOSURE_OF_OPEN_WORK.md) for the current open-work disclosure.
+The latest recorded one-book scrape/save attempt failed with HTTP 401 (`Invalid API key`), so the configured `SUPABASE_WRITE_KEY` was not accepted and successful writes have not yet been verified. The updated database schema was also recorded as not yet applied to the hosted project. Complete steps 3–6 with the correct project and keys, apply the schema, and then repeat the write and dashboard checks in step 10. See [`AUDIT.md`](./AUDIT.md) for the complete audit and open-work disclosure.

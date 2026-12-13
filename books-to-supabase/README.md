@@ -104,3 +104,11 @@ This project demonstrates how to turn HTML pages into structured records, save t
 - The dashboard is local and has no user accounts or per-user data separation. The database policy is intentionally permissive for this educational dataset.
 - Supabase or the source website may be temporarily unavailable.
 - No external code snippets are copied into the project. It uses the third-party Python packages listed in [`requirements.txt`](./requirements.txt); Books to Scrape is the source of the collected data.
+
+## Publication audit
+
+The project has been reviewed for public publication. The sanitized evidence is recorded in:
+
+- [`AUDIT.md`](./AUDIT.md) for the initial findings, fixes, repeated review, validation evidence, and remaining live-system work
+
+The audit checked tracked files, Git ignore rules, secrets and configuration examples, dependencies, documentation, database privileges, and unit tests. Confirmed repository issues were remediated where possible. Live Supabase migration and write verification remain separately disclosed because repository configuration cannot change or prove the hosted environment.
