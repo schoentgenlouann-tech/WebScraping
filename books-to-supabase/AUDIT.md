@@ -123,6 +123,15 @@ No secrets were read, recorded, or included in this follow-up.
 
 This repeat audit does not prove that the live service is safe or functioning. It confirms only the repository and local validation evidence described above.
 
+## Credential and secret publication check — 2026-12-15
+
+- Reviewed the application source, configuration examples, ignore rules, tracked files, and accessible Git history for credential and secret publication risks.
+- No hard-coded passwords, cryptographic keys, service-role credentials, private-key blocks, or high-confidence token patterns were found in tracked project files or accessible Git history.
+- The local `.env` is ignored and remains untracked. Its contents were not added to the audit or documentation.
+- [`.env.example`](./.env.example) contains placeholders only.
+- Credential values are loaded from environment variables in [`scraper.py`](./scraper.py) and are not committed in source code.
+- [`.gitignore`](./.gitignore) excludes `.env` and Streamlit secrets files.
+
 ## Remediation record
 
 ### Repository changes made
