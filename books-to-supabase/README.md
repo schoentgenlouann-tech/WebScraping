@@ -31,7 +31,7 @@ The command-line workflow can also check Supabase access, scrape the default 10 
 
 The screenshot below shows the dashboard populated with sample catalog records:
 
-![Books to Scrape dashboard](./dashboard-screenshot.png)
+![Books to Scrape dashboard](./dashboard-preview-20261215.png)
 
 ## Setup
 
