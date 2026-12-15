@@ -95,7 +95,11 @@ python -m unittest discover -s tests -v
 
 ## Learning and approach
 
-This project demonstrates how to turn HTML pages into structured records, save them to a hosted database, and build a small interactive interface on top of that data. One challenge was that the source provides HTML rather than a ready-made data feed. The scraper handles this by selecting book elements from each listing page, normalizing values such as star ratings and relative links, and following the site's next-page link. Using a unique source URL for database upserts also makes repeated runs safe from duplicate rows.
+I worked on this project in VS Code, editing the Python scraper and dashboard, the SQL schema, and the setup instructions. I used the integrated terminal to install the packages, run the tests, and check the connection to Supabase. Having the code and terminal together made it easier to follow how a book goes from a page on the website, through the scraper, and into the dashboard.
+
+I learned how to set up a Supabase project, find its URL and API keys, create the books table in the SQL Editor, and connect the Python app using a local `.env` file. I also learned that the key used for public reads is not the same as the more powerful key needed for writes, and that the write key should stay private and out of Git.
+
+The website only gives me HTML to work with, so I had to figure out how to pick out each book's details, tidy up values like ratings and links, and follow the next-page link. I also learned to save each book using its source URL so that running the scraper again updates the same record instead of adding a duplicate.
 
 ## Limitations and external code
 
