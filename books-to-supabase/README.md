@@ -27,6 +27,12 @@ The Streamlit dashboard lets someone:
 
 The command-line workflow can also check Supabase access, scrape the default 10 books, or scrape a chosen number.
 
+## Dashboard preview
+
+The screenshot below shows the dashboard populated with sample catalog records:
+
+![Books to Scrape dashboard](./dashboard-screenshot.png)
+
 ## Setup
 
 Requirements: Python 3.9 or later and a Supabase project.
@@ -106,6 +112,7 @@ The website only gives me HTML to work with, so I had to figure out how to pick 
 - The scraper depends on the current page structure of Books to Scrape; a site redesign could require selector changes.
 - Each run collects only the requested number of books. The dashboard allows up to 100 per run and displays up to 1,000 records from Supabase.
 - The dashboard is local and has no user accounts or per-user data separation. The database policy is intentionally permissive for this educational dataset.
+- Supabase may pause a project after a period of inactivity. The dashboard cannot access its data while the project is paused; resume it in Supabase to restore access. A project left inactive may eventually be closed or removed under Supabase's policies.
 - Supabase or the source website may be temporarily unavailable.
 - No external code snippets are copied into the project. It uses the third-party Python packages listed in [`requirements.txt`](./requirements.txt); Books to Scrape is the source of the collected data.
 
